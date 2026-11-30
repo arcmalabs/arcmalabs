@@ -87,6 +87,15 @@
       .grid{grid-template-columns:1fr}.principles{grid-template-columns:1fr}
       .hero{padding:84px 0 76px}section{padding:66px 0}.contact{align-items:flex-start;flex-direction:column}
     }
+    .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--panel);border-top:1px solid var(--line);padding:18px 0;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+    .cookie-banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .cookie-banner p{margin:0;color:var(--muted);font-size:.85rem;max-width:640px}
+    .cookie-banner p a{color:var(--gold);border-bottom:1px solid var(--gold)}
+    .cookie-actions{display:flex;gap:10px}
+    .cookie-btn{border:1px solid var(--gold);background:transparent;color:var(--text);padding:9px 16px;border-radius:6px;font:inherit;font-size:.82rem;cursor:pointer}
+    .cookie-btn.accept{background:var(--gold);color:#101722;font-weight:700}
+    .cookie-btn.accept:hover{background:#dfc18b}
+    .cookie-btn.reject:hover{color:var(--gold)}
     @media(max-width:480px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{min-height:66px}.sector-list{grid-template-columns:1fr}footer .foot{flex-direction:column}}
   </style>
 </head>
@@ -192,6 +201,15 @@
   </div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Arc Ma Labs</span><span data-i18n="footer">Human intelligence. Artificial intelligence. Real engineering.</span><span class="form-note"><a href="privacy.html" data-i18n="privacyLink">Privacy policy</a> · <a href="cookies.html" data-i18n="cookiesLink">Cookie policy</a> · <a href="legal.html" data-i18n="legalLink">Legal notice</a> · <a href="terms.html" data-i18n="termsLink">Terms of use</a></span></div></footer>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+  <div class="wrap">
+    <p data-i18n="cookieBannerText">We use cookies to understand how the site is used and to improve it. You can accept or reject analytics cookies. <a href="cookies.html" data-i18n="cookiesLink">Cookie policy</a></p>
+    <div class="cookie-actions">
+      <button class="cookie-btn reject" id="cookieReject" type="button" data-i18n="cookieReject">Reject</button>
+      <button class="cookie-btn accept" id="cookieAccept" type="button" data-i18n="cookieAccept">Accept</button>
+    </div>
+  </div>
+</div>
 <script>
 const translations = {
 en:{
@@ -217,7 +235,7 @@ p4Title:"Built for practical use",p4Text:"The goal is a maintainable product, a 
 workEyebrow:"Selected work",workTitle:"Learning by building.",workIntro:"Projects are a way to test ideas, develop practical skills and share useful results. Open-source work makes that process visible and available to others.",
 projectDesc:"An educational environment for exploring ABAP concepts through practical examples and browser-based exercises.",projectMore:"An independent project combining software architecture, frontend development and a hands-on approach to learning enterprise technology.",githubLink:"Explore projects on GitHub",
 aboutEyebrow:"About Arc Ma Labs",aboutTitle:"An independent space to think, build and learn.",aboutStatement:"Curiosity starts the work. Engineering turns it into something useful.",aboutCopy:"Arc Ma Labs is an independent technology lab and project platform for software engineering, applied AI, technical exploration and open-source development. It brings together practical industry knowledge and a hands-on approach to building technology. The focus is on learning through real projects, sharing what works and being clear about what is still experimental.",statusNote:"Arc Ma Labs is an independent technology initiative and personal project. It is currently focused on research, experimentation and open-source development. No commercial services are currently offered.",
-contactEyebrow:"Contact",contactTitle:"Get in touch.",contactText:"For general questions, technical discussions or comments about the published projects, you can get in touch using the form. No commercial services are currently offered.",formName:"Name",formEmail:"Email",formSubject:"Subject",formMessage:"Message",formSend:"Prepare email",formNote:"This form opens your email application with the message prepared. You will be able to review and send it there.",privacyLink:"Privacy policy",cookiesLink:"Cookie policy",legalLink:"Legal notice",termsLink:"Terms of use",footer:"Human intelligence. Artificial intelligence. Real engineering."
+contactEyebrow:"Contact",contactTitle:"Get in touch.",contactText:"For general questions, technical discussions or comments about the published projects, you can get in touch using the form. No commercial services are currently offered.",formName:"Name",formEmail:"Email",formSubject:"Subject",formMessage:"Message",formSend:"Prepare email",formNote:"This form opens your email application with the message prepared. You will be able to review and send it there.",privacyLink:"Privacy policy",cookiesLink:"Cookie policy",cookieBannerText:"We use cookies to understand how the site is used and to improve it. You can accept or reject analytics cookies.",cookieAccept:"Accept",cookieReject:"Reject",legalLink:"Legal notice",termsLink:"Terms of use",footer:"Human intelligence. Artificial intelligence. Real engineering."
 },
 es:{
 navCapabilities:"Capacidades",navIndustries:"Experiencia sectorial",navApproach:"Enfoque",navWork:"Proyectos",navAbout:"Sobre Arc Ma Labs",navContact:"Contacto",
@@ -242,7 +260,7 @@ p4Title:"Diseñado para ser útil",p4Text:"El objetivo es un producto mantenible
 workEyebrow:"Proyectos destacados",workTitle:"Aprender construyendo.",workIntro:"Los proyectos permiten poner a prueba ideas, desarrollar capacidades prácticas y compartir resultados útiles. El código abierto hace que ese proceso sea visible y accesible.",
 projectDesc:"Un entorno educativo para explorar conceptos ABAP mediante ejemplos prácticos y ejercicios que se ejecutan en el navegador.",projectMore:"Un proyecto independiente que combina arquitectura de software, desarrollo frontend y un enfoque práctico para aprender tecnología empresarial.",githubLink:"Ver proyectos en GitHub",
 aboutEyebrow:"Sobre Arc Ma Labs",aboutTitle:"Un espacio independiente para pensar, construir y aprender.",aboutStatement:"La curiosidad inicia el trabajo. La ingeniería lo convierte en algo útil.",aboutCopy:"Arc Ma Labs es un laboratorio tecnológico independiente y una plataforma de proyectos centrada en ingeniería de software, IA aplicada, exploración técnica y desarrollo de código abierto. Combina conocimiento práctico de la industria con una forma directa de construir tecnología. El foco está en aprender mediante proyectos reales, compartir lo que funciona y distinguir con claridad lo que todavía es experimental.",statusNote:"Arc Ma Labs es una iniciativa tecnológica independiente y un proyecto personal. Actualmente se centra en la investigación, la experimentación y el desarrollo de código abierto. No se ofrecen servicios comerciales.",
-contactEyebrow:"Contacto",contactTitle:"Hablemos.",contactText:"Para consultas generales, conversaciones técnicas o comentarios sobre los proyectos publicados, puedes utilizar el formulario. Actualmente no se ofrecen servicios comerciales.",formName:"Nombre",formEmail:"Correo electrónico",formSubject:"Asunto",formMessage:"Mensaje",formSend:"Preparar correo",formNote:"El formulario abrirá tu aplicación de correo con el mensaje preparado para que puedas revisarlo y enviarlo.",privacyLink:"Política de privacidad",cookiesLink:"Política de cookies",legalLink:"Aviso legal",termsLink:"Condiciones de uso",footer:"Inteligencia humana. Inteligencia artificial. Ingeniería real."
+contactEyebrow:"Contacto",contactTitle:"Hablemos.",contactText:"Para consultas generales, conversaciones técnicas o comentarios sobre los proyectos publicados, puedes utilizar el formulario. Actualmente no se ofrecen servicios comerciales.",formName:"Nombre",formEmail:"Correo electrónico",formSubject:"Asunto",formMessage:"Mensaje",formSend:"Preparar correo",formNote:"El formulario abrirá tu aplicación de correo con el mensaje preparado para que puedas revisarlo y enviarlo.",privacyLink:"Política de privacidad",cookiesLink:"Política de cookies",cookieBannerText:"Usamos cookies para entender cómo se utiliza el sitio y mejorarlo. Puedes aceptar o rechazar las cookies analíticas.",cookieAccept:"Aceptar",cookieReject:"Rechazar",legalLink:"Aviso legal",termsLink:"Condiciones de uso",footer:"Inteligencia humana. Inteligencia artificial. Ingeniería real."
 }};
 let current="en";
 const langButton=document.getElementById("lang");
@@ -268,5 +286,19 @@ document.getElementById("contactForm").addEventListener("submit", function(event
 
 langButton.addEventListener("click",()=>setLanguage(current==="en"?"es":"en"));
 document.getElementById("year").textContent=new Date().getFullYear();setLanguage("en");
+
+const CONSENT_KEY="arcmalabs_cookie_consent";
+const banner=document.getElementById("cookieBanner");
+function hideBanner(){banner.style.display="none";}
+function loadGTM(){
+  if(window.__gtmLoaded)return;
+  window.__gtmLoaded=true;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-M2GCF5GR');
+}
+const storedConsent=localStorage.getItem(CONSENT_KEY);
+if(storedConsent==="accepted"){loadGTM();hideBanner();}
+else if(storedConsent==="rejected"){hideBanner();}
+document.getElementById("cookieAccept").addEventListener("click",()=>{localStorage.setItem(CONSENT_KEY,"accepted");loadGTM();hideBanner();});
+document.getElementById("cookieReject").addEventListener("click",()=>{localStorage.setItem(CONSENT_KEY,"rejected");hideBanner();});
 </script>
 </body></html>
