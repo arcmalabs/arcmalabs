@@ -7,7 +7,7 @@ of software engineering, applied artificial intelligence and technology for comp
 industrial environments. It is not a company: it is a space to think, build and learn
 in public.
 
-🌐 **[arcmalabs.com](https://www.arcmalabs.com)** · Bilingual site: English 🇬🇧 / Español 🇪🇸
+🌐 **[www.arcmalabs.com](https://www.arcmalabs.com)** · Bilingual site: English 🇬🇧 / Español 🇪🇸
 
 ---
 
