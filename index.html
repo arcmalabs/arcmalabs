@@ -176,15 +176,13 @@
 
   <section id="contact"><div class="wrap contact-layout">
     <div><div class="eyebrow" data-i18n="contactEyebrow">Contact</div><h2 data-i18n="contactTitle">Let’s explore what can be built.</h2><p class="intro" data-i18n="contactText">For general questions, technical discussions or comments about the published projects, you can get in touch using the form. No commercial services are currently offered.</p><p class="intro" style="margin-top:18px"><a class="contact-link" href="https://github.com/arcmalabs" target="_blank" rel="noopener noreferrer">GitHub / @arcmalabs ↗</a></p></div>
-    <form class="contact-form" id="contactForm">
-      <div class="field"><label for="contactName" data-i18n="formName">Name</label><input id="contactName" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="contactEmail" data-i18n="formEmail">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required></div>
-      <div class="field full"><label for="contactSubject" data-i18n="formSubject">Subject</label><input id="contactSubject" name="subject" required></div>
-      <div class="field full"><label for="contactMessage" data-i18n="formMessage">Message</label><textarea id="contactMessage" name="message" required></textarea></div>
-      <button class="submit" type="submit" data-i18n="formSend">Prepare email</button>
-      <p class="form-note" data-i18n="formNote">This form opens your email application with the message prepared. You will be able to review and send it there.</p>
-      <p class="form-note"><a href="privacy.html" data-i18n="privacyLink">Privacy policy</a></p>
-    </form>
+    <div class="contact-form">
+      <div class="field full">
+        <p class="intro" data-i18n="contactCta">Escríbeme directamente a:</p>
+        <p style="margin:14px 0 0"><a class="contact-link" href="mailto:arcmalabs@gmail.com" data-i18n="contactEmailLabel">arcmalabs@gmail.com</a></p>
+        <p class="form-note" style="margin-top:16px" data-i18n="contactFallback">Al pulsar el enlace se abrirá tu aplicación de correo por defecto con la dirección ya rellenada. Si no se abre, copia la dirección: <a href="mailto:arcmalabs@gmail.com">arcmalabs@gmail.com</a></p>
+      </div>
+    </div>
   </div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Arc Ma Labs</span><span data-i18n="footer">Human intelligence. Artificial intelligence. Real engineering.</span><span class="form-note"><a href="privacy.html" data-i18n="privacyLink">Privacy policy</a> · <a href="cookies.html" data-i18n="cookiesLink">Cookie policy</a> · <a href="legal.html" data-i18n="legalLink">Legal notice</a> · <a href="terms.html" data-i18n="termsLink">Terms of use</a></span></div></footer>
@@ -213,7 +211,7 @@ p4Title:"Built for practical use",p4Text:"The goal is a maintainable product, a 
 workEyebrow:"Selected work",workTitle:"Learning by building.",workIntro:"Projects are a way to test ideas, develop practical skills and share useful results. Open-source work makes that process visible and available to others.",
 projectDesc:"An educational environment for exploring ABAP concepts through practical examples and browser-based exercises.",projectMore:"An independent project combining software architecture, frontend development and a hands-on approach to learning enterprise technology.",githubLink:"Explore projects on GitHub",
 aboutEyebrow:"About Arc Ma Labs",aboutTitle:"An independent space to think, build and learn.",aboutStatement:"Curiosity starts the work. Engineering turns it into something useful.",aboutCopy:"Arc Ma Labs is an independent technology lab and project platform for software engineering, applied AI, technical exploration and open-source development. It brings together practical industry knowledge and a hands-on approach to building technology. The focus is on learning through real projects, sharing what works and being clear about what is still experimental.",statusNote:"Arc Ma Labs is an independent technology initiative and personal project. It is currently focused on research, experimentation and open-source development. No commercial services are currently offered.",
-contactEyebrow:"Contact",contactTitle:"Get in touch.",contactText:"For general questions, technical discussions or comments about the published projects, you can get in touch using the form. No commercial services are currently offered.",formName:"Name",formEmail:"Email",formSubject:"Subject",formMessage:"Message",formSend:"Prepare email",formNote:"This form opens your email application with the message prepared. You will be able to review and send it there.",privacyLink:"Privacy policy",cookiesLink:"Cookie policy",legalLink:"Legal notice",termsLink:"Terms of use",footer:"Human intelligence. Artificial intelligence. Real engineering."
+contactEyebrow:"Contact",contactTitle:"Get in touch.",contactText:"For general questions, technical discussions or comments about the published projects, you can get in touch by email. No commercial services are currently offered.",contactCta:"Write to me directly at:",contactEmailLabel:"arcmalabs@gmail.com",contactFallback:"Clicking the link will open your default email application with the address already filled in. If it does not open, copy the address: arcmalabs@gmail.com",formName:"Name",formEmail:"Email",formSubject:"Subject",formMessage:"Message",formSend:"Prepare email",formNote:"This form opens your email application with the message prepared. You will be able to review and send it there.",privacyLink:"Privacy policy",cookiesLink:"Cookie policy",legalLink:"Legal notice",termsLink:"Terms of use",footer:"Human intelligence. Artificial intelligence. Real engineering."
 },
 es:{
 navCapabilities:"Capacidades",navIndustries:"Experiencia sectorial",navApproach:"Enfoque",navWork:"Proyectos",navAbout:"Sobre Arc Ma Labs",navContact:"Contacto",
@@ -238,7 +236,7 @@ p4Title:"Diseñado para ser útil",p4Text:"El objetivo es un producto mantenible
 workEyebrow:"Proyectos destacados",workTitle:"Aprender construyendo.",workIntro:"Los proyectos permiten poner a prueba ideas, desarrollar capacidades prácticas y compartir resultados útiles. El código abierto hace que ese proceso sea visible y accesible.",
 projectDesc:"Un entorno educativo para explorar conceptos ABAP mediante ejemplos prácticos y ejercicios que se ejecutan en el navegador.",projectMore:"Un proyecto independiente que combina arquitectura de software, desarrollo frontend y un enfoque práctico para aprender tecnología empresarial.",githubLink:"Ver proyectos en GitHub",
 aboutEyebrow:"Sobre Arc Ma Labs",aboutTitle:"Un espacio independiente para pensar, construir y aprender.",aboutStatement:"La curiosidad inicia el trabajo. La ingeniería lo convierte en algo útil.",aboutCopy:"Arc Ma Labs es un laboratorio tecnológico independiente y una plataforma de proyectos centrada en ingeniería de software, IA aplicada, exploración técnica y desarrollo de código abierto. Combina conocimiento práctico de la industria con una forma directa de construir tecnología. El foco está en aprender mediante proyectos reales, compartir lo que funciona y distinguir con claridad lo que todavía es experimental.",statusNote:"Arc Ma Labs es una iniciativa tecnológica independiente y un proyecto personal. Actualmente se centra en la investigación, la experimentación y el desarrollo de código abierto. No se ofrecen servicios comerciales.",
-contactEyebrow:"Contacto",contactTitle:"Hablemos.",contactText:"Para consultas generales, conversaciones técnicas o comentarios sobre los proyectos publicados, puedes utilizar el formulario. Actualmente no se ofrecen servicios comerciales.",formName:"Nombre",formEmail:"Correo electrónico",formSubject:"Asunto",formMessage:"Mensaje",formSend:"Preparar correo",formNote:"El formulario abrirá tu aplicación de correo con el mensaje preparado para que puedas revisarlo y enviarlo.",privacyLink:"Política de privacidad",cookiesLink:"Política de cookies",legalLink:"Aviso legal",termsLink:"Condiciones de uso",footer:"Inteligencia humana. Inteligencia artificial. Ingeniería real."
+contactEyebrow:"Contacto",contactTitle:"Hablemos.",contactText:"Para consultas generales, conversaciones técnicas o comentarios sobre los proyectos publicados, puedes escribirme por correo electrónico. Actualmente no se ofrecen servicios comerciales.",contactCta:"Escríbeme directamente a:",contactEmailLabel:"arcmalabs@gmail.com",contactFallback:"Al pulsar el enlace se abrirá tu aplicación de correo por defecto con la dirección ya rellenada. Si no se abre, copia la dirección: arcmalabs@gmail.com",formName:"Nombre",formEmail:"Correo electrónico",formSubject:"Asunto",formMessage:"Mensaje",formSend:"Preparar correo",formNote:"El formulario abrirá tu aplicación de correo con el mensaje preparado para que puedas revisarlo y enviarlo.",privacyLink:"Política de privacidad",cookiesLink:"Política de cookies",legalLink:"Aviso legal",termsLink:"Condiciones de uso",footer:"Inteligencia humana. Inteligencia artificial. Ingeniería real."
 }};
 let current="en";
 const langButton=document.getElementById("lang");
@@ -248,19 +246,6 @@ function setLanguage(lang){
  langButton.textContent=lang==="en"?"ES":"EN";
  langButton.setAttribute("aria-label",lang==="en"?"Cambiar a español":"Switch to English");
 }
-
-document.getElementById("contactForm").addEventListener("submit", function(event) {
-  event.preventDefault();
-  const name = document.getElementById("contactName").value.trim();
-  const email = document.getElementById("contactEmail").value.trim();
-  const subject = document.getElementById("contactSubject").value.trim();
-  const message = document.getElementById("contactMessage").value.trim();
-  const body = (current === "es"
-    ? `Nombre: ${name}\nCorreo: ${email}\n\n${message}`
-    : `Name: ${name}\nEmail: ${email}\n\n${message}`);
-  const mailto = "mailto:arcmalabs@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  window.location.href = mailto;
-});
 
 langButton.addEventListener("click",()=>setLanguage(current==="en"?"es":"en"));
 document.getElementById("year").textContent=new Date().getFullYear();setLanguage("en");
